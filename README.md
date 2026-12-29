@@ -1,3 +1,4 @@
+
 # AI-Powered E-Commerce Business Anomaly Monitoring System
 
 An end-to-end data analytics and AI automation project that detects unusual e-commerce business activity, stores anomaly results in PostgreSQL, generates AI-assisted explanations using Google Gemini, sends email alerts, and presents insights through Power BI dashboards.
@@ -74,7 +75,7 @@ Important columns include:
 
 The combined dataset contains 1,067,371 transaction lines.
 
-### Data quality observations
+### Data Quality Observations
 
 The initial data audit identified:
 
@@ -104,7 +105,7 @@ The project follows this workflow:
 8. Power BI presents business and anomaly insights.
 9. Windows Task Scheduler executes the Python orchestrator automatically.
 
-### Architecture diagram
+### Architecture Diagram
 
 ```mermaid
 flowchart TD
@@ -168,26 +169,26 @@ The system analyzes business metrics including:
 - Units sold
 - Cancellation rate
 
-The detection process uses statistical approaches:
+The detection process uses statistical approaches.
 
-### Rolling Z-score
+### Rolling Z-Score
 
 Compares an observation with a historical rolling mean and standard deviation.
 
-### Robust Z-score
+### Robust Z-Score
 
 Uses a rolling median and median absolute deviation (MAD), reducing sensitivity to extreme historical observations.
 
-### Baseline configuration
+### Baseline Configuration
 
-- Historical observation window: 14 recorded observations
-- Minimum baseline observations: 7
-- Standard Z-score threshold: absolute value greater than or equal to 3
-- Robust Z-score threshold: absolute value greater than or equal to 3.5
+- Historical observation window: 14 recorded observations.
+- Minimum baseline observations: 7.
+- Standard Z-score threshold: absolute value greater than or equal to 3.
+- Robust Z-score threshold: absolute value greater than or equal to 3.5.
 - Severity classification:
-  - Critical: anomaly score greater than or equal to 5
-  - High: anomaly score greater than or equal to 4
-  - Medium: remaining detected anomalies
+  - Critical: anomaly score greater than or equal to 5.
+  - High: anomaly score greater than or equal to 4.
+  - Medium: remaining detected anomalies.
 
 The baseline uses previous observations rather than including the current observation in its own reference calculation.
 
@@ -262,7 +263,7 @@ The system logs successful sends. Email delivery and database logging are separa
 
 ## 11. Power BI Dashboards
 
-The Power BI report contains three dashboard pages.
+The Power BI report contains three interactive dashboard pages.
 
 ### Page 1: Executive Overview
 
@@ -276,9 +277,23 @@ Displays detected anomalies, severity classifications, and metric trends.
 
 Presents AI-generated explanations, potential business impacts, recommended checks, and investigation details.
 
-Report file:
+**Power BI Report File:**
 
 `powerbi/AI_Ecommerce_Anomaly_Dashboard.pbix`
+
+### Power BI Dashboard Screenshots
+
+#### 1. Executive Overview
+
+![Executive Overview](screenshots/executive_overview.png)
+
+#### 2. Anomaly Monitoring
+
+![Anomaly Monitoring](screenshots/anomaly_monitoring.png)
+
+#### 3. AI Anomaly Investigation
+
+![AI Anomaly Investigation](screenshots/ai_anomaly_investigation.png)
 
 ## 12. Automated Pipeline Orchestration
 
@@ -304,58 +319,63 @@ The orchestrator includes:
 
 Windows Task Scheduler is configured to execute the orchestrator automatically on a daily schedule.
 
-The separate `etl_pipeline.py` module is also part of the project source structure; consult its implementation when reviewing the ETL workflow.
+The separate `etl_pipeline.py` module is also part of the project source structure.
 
 ## 13. Project Directory Structure
 
 ```text
 AI_Ecommerce_Anomaly_Agent/
-â”‚
-â”œâ”€â”€ data/
-â”‚   â””â”€â”€ raw/
-â”‚
-â”œâ”€â”€ logs/
-â”‚
-â”œâ”€â”€ notebooks/
-â”‚
-â”œâ”€â”€ output/
-â”‚
-â”œâ”€â”€ powerbi/
-â”‚   â””â”€â”€ AI_Ecommerce_Anomaly_Dashboard.pbix
-â”‚
-â”œâ”€â”€ reports/
-â”‚
-â”œâ”€â”€ sql/
-â”‚   â”œâ”€â”€ 01_schemas.sql
-â”‚   â”œâ”€â”€ 02_raw_table.sql
-â”‚   â”œâ”€â”€ 03_raw_data_validation.sql
-â”‚   â”œâ”€â”€ 04_staging_data_cleaning.sql
-â”‚   â”œâ”€â”€ 05_staging_data_quality.sql
-â”‚   â”œâ”€â”€ 06_analytics_kpis.sql
-â”‚   â”œâ”€â”€ 07_anomaly_table.sql
-â”‚   â”œâ”€â”€ 08_explanations_table.sql
-â”‚   â””â”€â”€ 09_email_alert_log_table.sql
-â”‚
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ __pycache__/
-â”‚   â”œâ”€â”€ anomaly_detection.py
-â”‚   â”œâ”€â”€ email_alerts.py
-â”‚   â”œâ”€â”€ etl_pipeline.py
-â”‚   â”œâ”€â”€ llm_anomaly_explainer.py
-â”‚   â”œâ”€â”€ load_anomalies_to_postgres.py
-â”‚   â”œâ”€â”€ load_raw_data.py
-â”‚   â”œâ”€â”€ recipients.py
-â”‚   â””â”€â”€ run_pipeline.py
-â”‚
-â”œâ”€â”€ tests/
-â”‚
-â”œâ”€â”€ .env
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ requirements.txt
-â””â”€â”€ README.md
+│
+├── data/
+│   └── raw/
+│
+├── logs/
+│
+├── notebooks/
+│
+├── output/
+│
+├── powerbi/
+│   └── AI_Ecommerce_Anomaly_Dashboard.pbix
+│
+├── reports/
+│
+├── screenshots/
+│   ├── executive_overview.png
+│   ├── anomaly_monitoring.png
+│   └── ai_anomaly_investigation.png
+│
+├── sql/
+│   ├── 01_schemas.sql
+│   ├── 02_raw_table.sql
+│   ├── 03_raw_data_validation.sql
+│   ├── 04_staging_data_cleaning.sql
+│   ├── 05_staging_data_quality.sql
+│   ├── 06_analytics_kpis.sql
+│   ├── 07_anomaly_table.sql
+│   ├── 08_explanations_table.sql
+│   └── 09_email_alert_log_table.sql
+│
+├── src/
+│   ├── anomaly_detection.py
+│   ├── email_alerts.py
+│   ├── etl_pipeline.py
+│   ├── llm_anomaly_explainer.py
+│   ├── load_anomalies_to_postgres.py
+│   ├── load_raw_data.py
+│   ├── recipients.example.py
+│   └── run_pipeline.py
+│
+├── tests/
+│
+├── .gitignore
+├── requirements.txt
+└── README.md
 ```
 
-The structure above reflects the project folders and files identified during development. Include any additional SQL scripts or project files that exist in the final repository. Do not publish `.env`, `.venv`, `__pycache__`, private recipient addresses, or sensitive generated data.
+This structure describes the intended public repository layout. Additional files may exist in the local development environment.
+
+Private configuration files, virtual environments, Python cache files, credentials, and sensitive generated data must not be published.
 
 ## 14. Installation and Setup
 
@@ -369,16 +389,14 @@ The structure above reflects the project folders and files identified during dev
 - Google Gemini API key
 - Gmail account configured for SMTP with an App Password
 
-### Step 1: Clone the repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd AI_Ecommerce_Anomaly_Agent
+git clone https://github.com/Mehtabkilledar/AI-Ecommerce-Anomaly-Agent.git
+cd AI-Ecommerce-Anomaly-Agent
 ```
 
-Replace the repository URL with the actual GitHub repository URL.
-
-### Step 2: Create a virtual environment
+### Step 2: Create a Virtual Environment
 
 ```powershell
 python -m venv .venv
@@ -390,13 +408,13 @@ Activate it on Windows PowerShell:
 .venv\Scripts\Activate.ps1
 ```
 
-### Step 3: Install dependencies
+### Step 3: Install Dependencies
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-### Step 4: Configure environment variables
+### Step 4: Configure Environment Variables
 
 Create a `.env` file in the project root.
 
@@ -428,13 +446,13 @@ Create the database, schemas, tables, constraints, and analytical views using th
 
 Import and prepare the dataset according to the project setup instructions. Review SQL dependencies and execute the scripts in the required order.
 
-### Step 6: Configure recipients
+### Step 6: Configure Email Recipients
 
 Configure intended recipient addresses in `src/recipients.py` using the format expected by the module.
 
 Keep private recipient addresses out of the public repository.
 
-### Step 7: Execute the pipeline
+### Step 7: Execute the Pipeline
 
 ```powershell
 python src/run_pipeline.py
@@ -466,7 +484,7 @@ The project calculates:
 - Critical, High, and Medium Anomalies
 - AI Explanation Coverage
 
-### Important metric limitation
+### Important Metric Limitation
 
 Net Revenue Proxy is an analytical measure, not verified accounting revenue. Negative quantities are treated as return/credit indicators, not proof that a customer refund was actually paid.
 
@@ -513,9 +531,13 @@ It demonstrates how analytical outputs can be converted into structured investig
 
 ---
 
-**Project:** AI-Powered E-Commerce Business Anomaly Monitoring System
-**Primary dataset:** UCI Online Retail II
-**Database:** PostgreSQL
-**AI model provider:** Google Gemini
-**Dashboard:** Power BI
-**Automation:** Python and Windows Task Scheduler
+**Project:** AI-Powered E-Commerce Business Anomaly Monitoring System  
+**Primary Dataset:** UCI Online Retail II  
+**Database:** PostgreSQL  
+**AI Model Provider:** Google Gemini  
+**Dashboard:** Power BI  
+**Automation:** Python and Windows Task Scheduler  
+**Version Control:** Git and GitHub  
+
+**GitHub Repository:**  
+https://github.com/Mehtabkilledar/AI-Ecommerce-Anomaly-Agent
